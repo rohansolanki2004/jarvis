@@ -1,0 +1,7 @@
+# Optional voice support; text mode runs with Python's standard library only.
+SpeechRecognition>=3.10
+pyttsx3>=2.90
+PyAudio>=0.2.14
+yt-dlp>=2025.1.15
+pycaw>=20230407
+faster-whisper>=1.1.0

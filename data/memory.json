@@ -1,0 +1,252 @@
+[
+  {
+    "timestamp": "2026-08-26T13:08:05.157542+00:00",
+    "input": "hehe",
+    "response": "Kya aapko lag ja gale ki tune pasand hai?"
+  },
+  {
+    "timestamp": "2026-08-26T13:08:17.522158+00:00",
+    "input": "han bahut \\",
+    "response": "You love the tune of \"Lag Ja Gale\"."
+  },
+  {
+    "timestamp": "2026-08-26T13:08:27.957429+00:00",
+    "input": "yes next ",
+    "response": "I will play again."
+  },
+  {
+    "timestamp": "2026-08-26T13:08:45.710974+00:00",
+    "input": "your truth tell an good joke make me ;laugh ",
+    "response": "Main aapko yah joke batata hoon: Kyonki main ek robot hoon aur mujhe khelna pasand hai, lekin mujhe apne jokes ke liye khelna bhi pasand hai."
+  },
+  {
+    "timestamp": "2026-08-26T13:09:16.193257+00:00",
+    "input": "not work",
+    "response": "Aapke joke mein khelna aur jokes ke liye khelna ek hi baat hai."
+  },
+  {
+    "timestamp": "2026-08-26T13:09:29.858932+00:00",
+    "input": "hehe ",
+    "response": "Aapke joke ko pasand kiya!"
+  },
+  {
+    "timestamp": "2026-08-26T13:09:50.057282+00:00",
+    "input": "what do you know about me my personal things ",
+    "response": "Mujhe aapki pasand wali gaane, filmein aur khel aate hain."
+  },
+  {
+    "timestamp": "2026-08-26T13:10:01.984958+00:00",
+    "input": "batao vo kya hai ",
+    "response": "Main aapke pasand ke gaanon, filmon aur khelon ka knowledge hoon."
+  },
+  {
+    "timestamp": "2026-08-26T13:10:16.923011+00:00",
+    "input": "pasand ka song?",
+    "response": "Aapke pasand ke gaane mein \"Lag Ja Gale\", \"Tune Kai To Nahin\", aur \"Ae Mere Watan Ke Logon\" shamil hain."
+  },
+  {
+    "timestamp": "2026-08-26T13:10:45.340136+00:00",
+    "input": "you chhekd yt for this ?",
+    "response": "No, main ek robot hoon, toh mujhe aapki pasand wali cheezein aap apni baat kar deti hain."
+  },
+  {
+    "timestamp": "2026-08-26T13:21:27.381603+00:00",
+    "input": "open youtube ",
+    "response": "Opening youtube."
+  },
+  {
+    "timestamp": "2026-08-26T13:21:55.048184+00:00",
+    "input": "close youtube ",
+    "response": "Main YouTube khola hoon."
+  },
+  {
+    "timestamp": "2026-08-26T13:22:09.969087+00:00",
+    "input": "close chrome",
+    "response": "Closing chrome."
+  },
+  {
+    "timestamp": "2026-08-26T13:22:14.964470+00:00",
+    "input": "close chrome ",
+    "response": "Closing chrome."
+  },
+  {
+    "timestamp": "2026-08-26T13:22:37.318805+00:00",
+    "input": "close all things except vs code and sticky notes",
+    "response": "Closing all except VS Code and Sticky Notes."
+  },
+  {
+    "timestamp": "2026-08-26T13:24:14.181587+00:00",
+    "input": "close all things except vs code and sticky notes",
+    "response": "Jarvis, aapka VS Code aur sticky notes khola hoon."
+  },
+  {
+    "timestamp": "2026-08-26T13:24:28.102530+00:00",
+    "input": "open sticky notes",
+    "response": "Opening sticky notes."
+  },
+  {
+    "timestamp": "2026-08-26T13:24:50.402584+00:00",
+    "input": "close task manager",
+    "response": "Closing task manager."
+  },
+  {
+    "timestamp": "2026-08-26T13:25:36.300729+00:00",
+    "input": "open task manager",
+    "response": "Opening task manager."
+  },
+  {
+    "timestamp": "2026-08-26T13:26:37.811382+00:00",
+    "input": "open task manager ",
+    "response": "Opening task manager."
+  },
+  {
+    "timestamp": "2026-08-26T13:26:49.316386+00:00",
+    "input": "open task manager ",
+    "response": "Opening Task Manager."
+  },
+  {
+    "timestamp": "2026-08-26T13:27:07.915711+00:00",
+    "input": "minimize task manager ",
+    "response": "Minimizing task_manager."
+  },
+  {
+    "timestamp": "2026-08-26T13:27:17.761998+00:00",
+    "input": "close task manager ",
+    "response": "Task_Manager is not running."
+  },
+  {
+    "timestamp": "2026-08-26T13:27:31.989039+00:00",
+    "input": "Close Task Manager",
+    "response": "Task_Manager is not running."
+  },
+  {
+    "timestamp": "2026-08-26T13:29:27.050481+00:00",
+    "input": "close task manager",
+    "response": "Task_Manager is not running."
+  },
+  {
+    "timestamp": "2026-08-26T13:29:36.746938+00:00",
+    "input": "close task manager",
+    "response": "I couldn't close Task Manager. Windows requires administrator permission."
+  },
+  {
+    "timestamp": "2026-08-26T13:29:51.744014+00:00",
+    "input": "open task_manager",
+    "response": "Opening Task Manager."
+  },
+  {
+    "timestamp": "2026-08-26T13:30:01.033612+00:00",
+    "input": "close chrome ",
+    "response": "Closing Chrome."
+  },
+  {
+    "timestamp": "2026-08-26T13:30:12.882221+00:00",
+    "input": "play last song from yt ",
+    "response": "Opening YouTube results for last song from yt."
+  },
+  {
+    "timestamp": "2026-08-26T13:34:11.790609+00:00",
+    "input": "LOCK ",
+    "response": "Locking the computer."
+  },
+  {
+    "timestamp": "2026-08-26T14:03:03.023587+00:00",
+    "input": "shutdown",
+    "response": "Goodbye."
+  },
+  {
+    "timestamp": "2026-08-26T14:03:38.563314+00:00",
+    "input": "take screenshot",
+    "response": "Screenshot saved to C:\\Users\\Lenovo\\Pictures\\Jarvis-screenshot.png."
+  },
+  {
+    "timestamp": "2026-09-03T18:39:43.442049+00:00",
+    "input": "Laila Main Laila",
+    "response": "I couldn't understand the song lyrics."
+  },
+  {
+    "timestamp": "2026-09-03T18:41:30.624741+00:00",
+    "input": "play laila m laila on yt ",
+    "response": "Opening YouTube results for laila m laila on yt."
+  },
+  {
+    "timestamp": "2026-09-03T18:41:50.289493+00:00",
+    "input": "play laila m laila on yt ",
+    "response": "Opening YouTube results for laila m laila on yt."
+  },
+  {
+    "timestamp": "2026-09-03T18:43:41.087939+00:00",
+    "input": "Laila Main Laila",
+    "response": "I couldn't understand the song lyrics."
+  },
+  {
+    "timestamp": "2026-09-03T18:43:58.814234+00:00",
+    "input": "play Laila Main",
+    "response": "Opening YouTube results for Laila Main."
+  },
+  {
+    "timestamp": "2026-09-03T18:45:56.452531+00:00",
+    "input": "Koi naya uska naam kya hai",
+    "response": "I couldn't understand the question."
+  },
+  {
+    "timestamp": "2026-09-03T18:46:23.123097+00:00",
+    "input": "Parvati",
+    "response": "Parvati is a Hindu goddess."
+  },
+  {
+    "timestamp": "2026-09-03T18:46:33.800283+00:00",
+    "input": "play Parvati song on YouTube",
+    "response": "Opening YouTube results for Parvati song."
+  },
+  {
+    "timestamp": "2026-09-03T18:49:15.771223+00:00",
+    "input": "shutdown yourself",
+    "response": "Goodbye."
+  },
+  {
+    "timestamp": "2026-09-23T18:59:13.495685+00:00",
+    "input": "play some song like play song",
+    "response": "Opening YouTube results for some song like play song."
+  },
+  {
+    "timestamp": "2026-09-23T19:01:52.254016+00:00",
+    "input": "can you play one song Parvati on YouTube for me",
+    "response": "Opening YouTube results for Parvati song."
+  },
+  {
+    "timestamp": "2026-09-23T19:02:04.915433+00:00",
+    "input": "display Parvati song on Youtube for me",
+    "response": "Opening YouTube results for Parvati song."
+  },
+  {
+    "timestamp": "2026-09-23T19:02:29.949260+00:00",
+    "input": "play Parvati song on",
+    "response": "Opening YouTube results for Parvati song on."
+  },
+  {
+    "timestamp": "2026-09-23T19:06:11.398605+00:00",
+    "input": "please play Parvati song on Youtube for",
+    "response": "Opening YouTube results for Parvati song on."
+  },
+  {
+    "timestamp": "2026-09-23T19:07:02.600992+00:00",
+    "input": "can you please play Parvati song on YouTube",
+    "response": "Opening YouTube results for Parvati song on."
+  },
+  {
+    "timestamp": "2026-09-23T19:07:28.406307+00:00",
+    "input": "play Parvati song on YouTube",
+    "response": "Opening YouTube results for Parvati song."
+  },
+  {
+    "timestamp": "2026-09-23T19:08:15.790979+00:00",
+    "input": "play Parvati song on YouTube",
+    "response": "Opening YouTube results for Parvati song."
+  },
+  {
+    "timestamp": "2026-09-23T19:08:40.458964+00:00",
+    "input": "is army pause the song",
+    "response": "No, YouTube does not have an \"army pause\" feature."
+  }
+]
