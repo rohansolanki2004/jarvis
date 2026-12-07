@@ -22,9 +22,9 @@ def load_env_file(path: Path | None = None) -> None:
             value = value[1:-1]
         if name:
             os.environ[name] = value
+ 
 
-
-def text_mode(assistant: Jarvis) -> None:
+def text_mode(assistant: Jarvis) ->  None:
     print("Jarvis online. Type a command, or 'exit' to close.")
     while True:
         try:
