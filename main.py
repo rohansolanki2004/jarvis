@@ -24,7 +24,7 @@ def load_env_file(path: Path | None = None) -> None:
             os.environ[name] = value
             
 def greet():
-    return "Hello from Codespaces" 
+    return "Hello from Windows" 
 
 def text_mode(assistant: Jarvis) ->  None:
     print("Jarvis online. Type a command, or 'exit' to close.")
