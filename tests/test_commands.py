@@ -1,9 +1,12 @@
+import json
+import os
 import unittest
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
+from main import load_env_file
 from jarvis.commands import route_command
 from jarvis.assistant import Jarvis
 from jarvis.memory import ConversationMemory, UserProfile
@@ -170,6 +173,36 @@ class CommandRoutingTests(unittest.TestCase):
         cancel.assert_called_once_with()
         self.assertEqual(result.response, "Computer shutdown cancelled.")
 
+    def test_search_encodes_query_and_strips_google_suffix(self) -> None:
+        with patch("jarvis.system.open_url") as open_browser:
+            result = route_command("search C++ async patterns on google", self.now)
+        open_browser.assert_called_once_with(
+            "https://www.google.com/search?q=C%2B%2B+async+patterns"
+        )
+        self.assertEqual(result.response, "Searching Google for C++ async patterns.")
+
+    def test_search_without_query_does_not_open_browser(self) -> None:
+        with patch("jarvis.system.open_url") as open_browser:
+            result = route_command("search", self.now)
+        open_browser.assert_not_called()
+        self.assertTrue(result.response.startswith("I can tell"))
+
+    def test_empty_website_target_does_not_open_browser(self) -> None:
+        with patch("jarvis.system.open_url") as open_browser:
+            result = route_command("open", self.now)
+        open_browser.assert_not_called()
+        self.assertTrue(result.response.startswith("I can tell"))
+
+    def test_reminder_routes_minutes_and_message(self) -> None:
+        with patch("jarvis.commands.schedule_reminder", return_value="Reminder scheduled.") as schedule:
+            result = route_command("remind me in 5 minutes to stretch")
+        schedule.assert_called_once_with(5, "stretch")
+        self.assertEqual(result.response, "Reminder scheduled.")
+
+    def test_zero_minute_reminder_is_rejected_without_timer(self) -> None:
+        result = route_command("remind me in 0 minutes to stretch")
+        self.assertEqual(result.response, "Tell me a time in minutes, such as remind me in 5 minutes.")
+
 
 class ConversationMemoryTests(unittest.TestCase):
     def test_entries_survive_a_new_memory_instance(self) -> None:
@@ -193,6 +226,23 @@ class ConversationMemoryTests(unittest.TestCase):
             memory.add("hello", "Hi there.")
             self.assertEqual(len(memory.load()), 1)
 
+    def test_memory_limit_retains_the_most_recent_entries(self) -> None:
+        with TemporaryDirectory() as folder:
+            memory = ConversationMemory(Path(folder) / "memory.json", limit=2)
+            for value in ("first", "second", "third"):
+                memory.add(value, f"reply to {value}")
+            entries = memory.load()
+        self.assertEqual([entry["input"] for entry in entries], ["second", "third"])
+
+    def test_recent_context_returns_only_requested_number_of_turns(self) -> None:
+        with TemporaryDirectory() as folder:
+            memory = ConversationMemory(Path(folder) / "memory.json")
+            memory.add("first", "one")
+            memory.add("second", "two")
+            memory.add("third", "three")
+            context = memory.recent_context(count=2)
+        self.assertEqual(context, "User: second\nJarvis: two\nUser: third\nJarvis: three")
+
     def test_empty_assistant_input_is_handled(self) -> None:
         with TemporaryDirectory() as folder, patch.dict(
             "os.environ",
@@ -215,6 +265,142 @@ class ConversationMemoryTests(unittest.TestCase):
         self.assertEqual(details["name"], "Alex")
         self.assertEqual(details["favorite_apps"], ["Spotify"])
         self.assertEqual(details["preferences"], ["short answers"])
+
+    def test_user_profile_deduplicates_preferences_and_remembers_routines(self) -> None:
+        with TemporaryDirectory() as folder:
+            profile = UserProfile(Path(folder) / "profile.json")
+            profile.remember("I prefer concise answers")
+            profile.remember("  I   prefer concise answers. ")
+            profile.remember("my routine is morning exercise")
+            profile.remember("remember my routine morning exercise")
+            details = profile.load()
+        self.assertEqual(details["preferences"], ["concise answers"])
+        self.assertEqual(details["routines"], ["morning exercise"])
+
+    def test_profile_context_includes_all_remembered_detail_types(self) -> None:
+        with TemporaryDirectory() as folder:
+            profile = UserProfile(Path(folder) / "profile.json")
+            profile.remember("my name is Alex")
+            profile.remember("my favorite app is Spotify")
+            profile.remember("I prefer short answers")
+            profile.remember("my routine is morning exercise")
+            context = profile.context()
+        self.assertEqual(
+            context,
+            "User name: Alex\nFavorite apps: Spotify\nPreferences: short answers\nRoutines: morning exercise",
+        )
+
+    def test_unrecognized_profile_statement_is_not_saved(self) -> None:
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "profile.json"
+            profile = UserProfile(path)
+            self.assertIsNone(profile.remember("I had coffee today"))
+            self.assertFalse(path.exists())
+
+    def test_assistant_uses_ollama_for_unknown_commands_when_enabled(self) -> None:
+        with TemporaryDirectory() as folder, patch.dict(
+            "os.environ",
+            {
+                "JARVIS_MEMORY_FILE": str(Path(folder) / "memory.json"),
+                "JARVIS_PROFILE_FILE": str(Path(folder) / "profile.json"),
+                "JARVIS_USE_OLLAMA": "true",
+            },
+        ), patch.object(Jarvis, "_ask_ollama", return_value="A conversational answer.") as ask:
+            assistant = Jarvis()
+            result = assistant.respond("tell me something")
+            saved = assistant.memory.load()
+        ask.assert_called_once_with("tell me something")
+        self.assertEqual(result.response, "A conversational answer.")
+        self.assertEqual(saved[-1]["response"], "A conversational answer.")
+
+    def test_assistant_keeps_builtin_fallback_when_ollama_is_disabled(self) -> None:
+        with TemporaryDirectory() as folder, patch.dict(
+            "os.environ",
+            {
+                "JARVIS_MEMORY_FILE": str(Path(folder) / "memory.json"),
+                "JARVIS_PROFILE_FILE": str(Path(folder) / "profile.json"),
+                "JARVIS_USE_OLLAMA": "false",
+            },
+        ), patch.object(Jarvis, "_ask_ollama") as ask:
+            result = Jarvis().respond("tell me something")
+        ask.assert_not_called()
+        self.assertTrue(result.response.startswith("I can tell"))
+
+    def test_assistant_reports_unavailable_media_controls_and_remembers_turn(self) -> None:
+        with TemporaryDirectory() as folder, patch.dict(
+            "os.environ",
+            {
+                "JARVIS_MEMORY_FILE": str(Path(folder) / "memory.json"),
+                "JARVIS_PROFILE_FILE": str(Path(folder) / "profile.json"),
+            },
+        ), patch("jarvis.media.press_media_key", return_value=False):
+            assistant = Jarvis()
+            result = assistant.respond("pause music")
+            saved = assistant.memory.load()
+        self.assertEqual(result.response, "Media controls are available on Windows only.")
+        self.assertEqual(result.media_action, "play_pause")
+        self.assertEqual(saved[-1]["input"], "pause music")
+
+
+class EnvironmentFileTests(unittest.TestCase):
+    def test_load_env_file_ignores_comments_and_parses_quoted_values(self) -> None:
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / ".env"
+            path.write_text(
+                "# comment\n\n API_URL = 'https://example.test/a=b' \nTOKEN=plain\ninvalid\n",
+                encoding="utf-8",
+            )
+            with patch.dict(os.environ, {}, clear=True):
+                load_env_file(path)
+                self.assertEqual(os.environ["API_URL"], "https://example.test/a=b")
+                self.assertEqual(os.environ["TOKEN"], "plain")
+
+    def test_load_missing_env_file_leaves_environment_unchanged(self) -> None:
+        with TemporaryDirectory() as folder, patch.dict(os.environ, {"KEEP": "value"}, clear=True):
+            load_env_file(Path(folder) / "missing.env")
+            self.assertEqual(dict(os.environ), {"KEEP": "value"})
+
+
+class OllamaRequestTests(unittest.TestCase):
+    def test_request_includes_profile_history_and_configured_model(self) -> None:
+        with TemporaryDirectory() as folder, patch.dict(
+            "os.environ",
+            {
+                "JARVIS_MEMORY_FILE": str(Path(folder) / "memory.json"),
+                "JARVIS_PROFILE_FILE": str(Path(folder) / "profile.json"),
+                "OLLAMA_MODEL": "test-model",
+                "OLLAMA_TIMEOUT": "12",
+                "OLLAMA_NUM_PREDICT": "64",
+                "OLLAMA_KEEP_ALIVE": "2m",
+            },
+        ):
+            assistant = Jarvis()
+            assistant.profile.remember("my name is Alex")
+            assistant.memory.add("hello", "Hi there.")
+            response = MagicMock()
+            response.__enter__.return_value = response
+            response.read.return_value = b'{"response":"Hello, Alex."}'
+            with patch("jarvis.assistant.request.urlopen", return_value=response) as urlopen:
+                answer = assistant._ask_ollama("How are you?")
+        self.assertEqual(answer, "Hello, Alex.")
+        request_data = urlopen.call_args.args[0]
+        payload = json.loads(request_data.data.decode())
+        self.assertEqual(request_data.full_url, "http://localhost:11434/api/generate")
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 12.0)
+        self.assertEqual(payload["model"], "test-model")
+        self.assertEqual(payload["keep_alive"], "2m")
+        self.assertEqual(payload["options"], {"num_predict": 64})
+        self.assertIn("User name: Alex", payload["prompt"])
+        self.assertIn("User: hello\nJarvis: Hi there.", payload["prompt"])
+        self.assertTrue(payload["prompt"].endswith("User: How are you?"))
+
+    def test_invalid_ollama_json_returns_clear_error(self) -> None:
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = b"{invalid"
+        with patch("jarvis.assistant.request.urlopen", return_value=response):
+            answer = Jarvis()._ask_ollama("hello")
+        self.assertEqual(answer, "Ollama returned an invalid response.")
 
 
 if __name__ == "__main__":
